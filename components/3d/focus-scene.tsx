@@ -1,0 +1,3 @@
+'use client';
+import { Canvas } from '@react-three/fiber'; import { Float, Icosahedron, Torus } from '@react-three/drei';
+export default function FocusScene(){return <div className="w-full h-full" aria-hidden="true"><Canvas dpr={[1,1.4]} camera={{position:[0,0,5]}} onCreated={({gl})=>{gl.setClearColor('#000000',0)}}><ambientLight intensity={1.3}/><pointLight position={[3,2,3]} intensity={3} color="#718dff"/><Float speed={1} rotationIntensity={.3} floatIntensity={.4}><Icosahedron args={[1.1,1]}><meshStandardMaterial color="#5678ff" roughness={.3} metalness={.6} wireframe/></Icosahedron><Torus args={[1.5,.015,8,90]} rotation={[.8,.2,0]}><meshBasicMaterial color="#a178ff"/></Torus></Float></Canvas></div>}
